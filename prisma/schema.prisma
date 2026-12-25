@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// Cômodos e Itens
+// ============================================================
+
+model Room {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  imageUrl    String
+  accentColor String   @default("#F7B7C8")
+  iconKey     String   @default("home")
+  goalCents   Int      @default(0)
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items         Item[]
+  contributions Contribution[]
+
+  @@index([sortOrder])
+}
+
+model Item {
+  id          String   @id @default(cuid())
+  roomId      String
+  name        String
+  description String?
+  priceCents  Int      @default(0)
+  imageUrl    String?
+  // AVAILABLE | RESERVED | RECEIVED
+  status      String   @default("AVAILABLE")
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  room          Room            @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  contributions Contribution[]
+  donations     DonationOffer[]
+
+  @@index([roomId])
+  @@index([status])
+}
+
+// ============================================================
+// Contribuições Financeiras (Pix Manual e Integrado)
+// ============================================================
+
+model Contribution {
+  id                String    @id @default(cuid())
+  roomId            String?
+  itemId            String?
+  donorName         String
+  donorEmail        String?
+  message           String?
+  publishMessage    Boolean   @default(false)
+  amountCents       Int
+  // MANUAL_PIX | INTEGRATED_PIX
+  method            String    @default("MANUAL_PIX")
+  // PENDING_CONFIRMATION | PENDING_PAYMENT | CONFIRMED | REJECTED | CANCELLED
+  status            String    @default("PENDING_CONFIRMATION")
+  providerName      String?
+  providerPaymentId String?   @unique
+  pixPayload        String?
+  pixQrCodeBase64   String?
+  expiresAt         DateTime?
+  confirmedAt       DateTime?
+  adminNote         String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  room Room? @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  item Item? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+
+  @@index([roomId])
+  @@index([itemId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================
+// Doações de Itens Físicos
+// ============================================================
+
+model DonationOffer {
+  id              String   @id @default(cuid())
+  itemId          String
+  donorName       String
+  donorContact    String
+  conditionNotes  String
+  message         String?
+  photoFilename   String?
+  // PENDING | APPROVED | REJECTED | RECEIVED
+  status          String   @default("PENDING")
+  adminNote       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================
+// Mural de Mensagens (Moderado)
+// ============================================================
+
+model GuestMessage {
+  id          String   @id @default(cuid())
+  authorName  String?
+  content     String
+  accentColor String   @default("#F9DC75")
+  consentGiven Boolean @default(true)
+  // PENDING | APPROVED | HIDDEN
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================
+// Configurações Globais do Site (Registro Único id = "default")
+// ============================================================
+
+model SiteSettings {
+  id                   String   @id @default("default")
+  projectTitle         String   @default("Meu Cantinho, Meu Lar")
+  heroMessage          String   @default("Todo lar começa com um sonho. O meu ainda está ganhando forma, mas já tem espaço reservado para cada detalhe. E você pode fazer parte dessa história!")
+  // Chave Pix pública exibida aos visitantes apenas quando cadastrada
+  pixKey               String   @default("")
+  // CPF | CNPJ | EMAIL | PHONE | RANDOM
+  pixKeyType           String   @default("RANDOM")
+  pixMerchantName      String   @default("")
+  pixMerchantCity      String   @default("")
+  pixCustomPayload     String   @default("")
+  pixCustomQrUrl       String   @default("")
+  thankYouMessage      String   @default("Obrigada por fazer parte desse sonho! Cada gesto ajuda a transformar paredes em lar.")
+  integratedPixEnabled Boolean  @default(false)
+  updatedAt            DateTime @updatedAt
+}
+
+// ============================================================
+// Autenticação Administrativa
+// ============================================================
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions AdminSession[]
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}

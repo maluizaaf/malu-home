@@ -1,0 +1,25 @@
+# Dependências
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Ambiente e segredos
+.env
+.env.local
+.env.*.local
+
+# Banco SQLite e uploads locais
+prisma/*.db
+prisma/*.db-journal
+data/
+
+# Logs e debug
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

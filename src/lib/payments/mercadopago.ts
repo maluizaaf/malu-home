@@ -48,7 +48,7 @@ export class MercadoPagoPixProvider implements PaymentProvider {
       payment_method_id: "pix",
       external_reference: input.contributionId,
       payer: {
-        email: input.payerEmail || "convidado@meucantinho.local",
+        email: input.payerEmail || "convidado@maluhome.local",
         first_name: input.payerName.slice(0, 50),
       },
     };

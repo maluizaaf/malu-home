@@ -45,7 +45,7 @@ export function buildPixBrCode(input: PixBrCodeInput): string {
   const key = input.pixKey.trim();
   if (!key) return "";
 
-  const name = sanitizeAscii(input.merchantName || "MEU CANTINHO", 25) || "MEU CANTINHO";
+  const name = sanitizeAscii(input.merchantName || "MALU HOME", 25) || "MALU HOME";
   const city = sanitizeAscii(input.merchantCity || "SAO PAULO", 15) || "SAO PAULO";
   const txId =
     (input.txId || "***")

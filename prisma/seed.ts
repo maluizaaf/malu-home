@@ -205,26 +205,26 @@ const ROOMS = [
 ];
 
 async function main() {
-  console.log("Seeding Meu Cantinho, Meu Lar...");
+  console.log("Seeding malu home...");
 
   await prisma.siteSettings.upsert({
     where: { id: "default" },
     update: {},
     create: {
       id: "default",
-      projectTitle: "Meu Cantinho, Meu Lar",
+      projectTitle: "malu home",
       heroMessage:
         "Todo lar começa com um sonho. O meu ainda está ganhando forma, mas já tem espaço reservado para cada detalhe. E você pode fazer parte dessa história!",
       pixKey: "",
       pixKeyType: "RANDOM",
-      pixMerchantName: "MEU CANTINHO",
+      pixMerchantName: "MALU HOME",
       pixMerchantCity: "SAO PAULO",
       thankYouMessage:
         "Obrigada por fazer parte desse sonho! Cada contribuição, doação ou recadinho ajuda a transformar esse espaço em lar.",
     },
   });
 
-  const adminEmail = (process.env.ADMIN_SEED_EMAIL || "admin@meucantinho.local").toLowerCase().trim();
+  const adminEmail = (process.env.ADMIN_SEED_EMAIL || "admin@maluhome.local").toLowerCase().trim();
   const adminPassword = process.env.ADMIN_SEED_PASSWORD?.trim();
   const adminName = process.env.ADMIN_SEED_NAME || "Administradora";
 

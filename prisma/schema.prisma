@@ -138,7 +138,7 @@ model GuestMessage {
 
 model SiteSettings {
   id                   String   @id @default("default")
-  projectTitle         String   @default("Meu Cantinho, Meu Lar")
+  projectTitle         String   @default("malu home")
   heroMessage          String   @default("Todo lar começa com um sonho. O meu ainda está ganhando forma, mas já tem espaço reservado para cada detalhe. E você pode fazer parte dessa história!")
   // Chave Pix pública exibida aos visitantes apenas quando cadastrada
   pixKey               String   @default("")

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Meu Cantinho, Meu Lar — Chá de Casa Nova",
+  title: "malu home — Chá de Casa Nova",
   description:
     "Lista colaborativa do nosso futuro lar. Contribua via Pix para um cômodo, ofereça um item usado em bom estado ou deixe uma mensagem de carinho.",
 };

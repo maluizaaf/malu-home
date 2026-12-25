@@ -5,7 +5,7 @@ interface SiteFooterProps {
   projectTitle?: string;
 }
 
-export function SiteFooter({ projectTitle = "Meu Cantinho, Meu Lar" }: SiteFooterProps) {
+export function SiteFooter({ projectTitle = "malu home" }: SiteFooterProps) {
   return (
     <footer className="mt-20 border-t-2 border-[#2D232E] bg-[#F7EFE5]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">

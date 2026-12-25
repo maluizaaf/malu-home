@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { href: "/#mural", label: "Mural" },
 ];
 
-export function SiteHeader({ projectTitle = "Meu Cantinho, Meu Lar" }: SiteHeaderProps) {
+export function SiteHeader({ projectTitle = "malu home" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (

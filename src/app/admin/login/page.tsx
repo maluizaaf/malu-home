@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
                 Painel Administrativo
               </h1>
               <p className="text-xs font-semibold text-[#5F5362]">
-                Área protegida — Meu Cantinho, Meu Lar
+                Área protegida — malu home
               </p>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@meucantinho.local"
+                placeholder="admin@maluhome.local"
                 className="w-full px-4 py-2.5 rounded-2xl bg-[#FFFBF5] border-2 border-[#2D232E] text-sm"
               />
             </div>

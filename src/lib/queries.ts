@@ -59,7 +59,7 @@ export async function getPublicSettings(): Promise<PublicSiteSettings> {
   const pixCustomQrUrl = settings?.pixCustomQrUrl?.trim() || "";
 
   return {
-    projectTitle: settings?.projectTitle || "Meu Cantinho, Meu Lar",
+    projectTitle: settings?.projectTitle || "malu home",
     heroMessage:
       settings?.heroMessage ||
       "Todo lar começa com um sonho. O meu ainda está ganhando forma, mas já tem espaço reservado para cada detalhe. E você pode fazer parte dessa história!",
@@ -69,7 +69,7 @@ export async function getPublicSettings(): Promise<PublicSiteSettings> {
     pixConfigured: Boolean(pixKey || pixCustomPayload || pixCustomQrUrl),
     pixKey,
     pixKeyType: settings?.pixKeyType || "RANDOM",
-    pixMerchantName: settings?.pixMerchantName || "MEU CANTINHO",
+    pixMerchantName: settings?.pixMerchantName || "MALU HOME",
     pixMerchantCity: settings?.pixMerchantCity || "SAO PAULO",
     pixCustomPayload,
     pixCustomQrUrl,

@@ -1,4 +1,4 @@
-# Arquitetura — Meu Cantinho, Meu Lar
+# Arquitetura — malu home
 
 ## Objetivo
 Construir uma plataforma web colaborativa de chá de casa nova com Pix manual, preparação real para pagamento integrado (webhook + adapter), doação física de itens, mural de mensagens moderado e painel administrativo protegido.

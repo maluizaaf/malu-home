@@ -52,17 +52,17 @@ export async function POST(request: Request) {
   }
 
   let resolvedRoomId = parsed.data.roomId || null;
-  let description = "Contribuição — Meu Cantinho, Meu Lar";
+  let description = "Contribuição — malu home";
 
   if (parsed.data.itemId) {
     const item = await prisma.item.findUnique({ where: { id: parsed.data.itemId } });
     if (!item) return NextResponse.json({ error: "Item não encontrado." }, { status: 404 });
     resolvedRoomId = item.roomId;
-    description = `Presente: ${item.name} — Meu Cantinho, Meu Lar`;
+    description = `Presente: ${item.name} — malu home`;
   } else if (resolvedRoomId) {
     const room = await prisma.room.findUnique({ where: { id: resolvedRoomId } });
     if (!room) return NextResponse.json({ error: "Cômodo não encontrado." }, { status: 404 });
-    description = `Cômodo: ${room.name} — Meu Cantinho, Meu Lar`;
+    description = `Cômodo: ${room.name} — malu home`;
   }
 
   const contribution = await prisma.contribution.create({

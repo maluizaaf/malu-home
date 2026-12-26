@@ -39,7 +39,7 @@ npm run db:push && npm run db:seed
 npm run dev
 ```
 
-Defina `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` e `AUTH_SECRET` no seu `.env` local (nunca versionado) antes de rodar o seed. O painel administrativo fica em `/admin`.
+Defina `DATABASE_URL` (PostgreSQL/Supabase), `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` e `AUTH_SECRET` no seu `.env` local (nunca versionado) antes de rodar o seed. O painel administrativo fica em `/admin`.
 
 ---
 
